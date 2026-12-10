@@ -41,6 +41,15 @@ platform's stream start time for ended-stream jobs.
 The computer takes about 7 minutes per match on an RTX 3060, close to qualification cycle time,
 so a live job can back up in a busy block and catch up in breaks. Nothing is dropped.
 
+## Robot paths
+
+The Match page replays all six robots from above. The Team page overlays one robot's matches, turned
+to the blue side so its autos line up. Both can show a replay, drawn paths or a heatmap, for auto,
+teleop or the whole match (`src/dash/RobotPathViewer.tsx`).
+
+A path holds only positions a camera saw. A robot is typically seen for about half a match and less
+in auto, so each one shows its percentage. Short gaps are dotted and longer ones are blank.
+
 ## Data rules
 
 `autoscout_result` holds automated estimates and is deliberately separate from human reports.

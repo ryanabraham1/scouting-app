@@ -44,6 +44,7 @@ import TeamTimeline, { TimelineAxis, TimelineLegend } from '@/dash/TeamTimeline'
 import MatchVideo, { type MatchVideoStreamProps } from '@/dash/MatchVideo';
 import { winnerText } from '@/dash/MatchScorePanel';
 import { AutoScoutMatchCard } from '@/dash/AutoScoutCards';
+import { MatchPathsCard } from '@/dash/RobotPathCards';
 import { useAutoScoutResults } from '@/dash/autoScoutClient';
 import { MATCH_MS } from '@/dash/matchTimeline';
 import ConflictMarker from '@/components/ConflictMarker';
@@ -1052,6 +1053,7 @@ export default function MatchView(props: MatchViewProps): JSX.Element {
                       played={hasPlayedResult(selectedMatch)}
                     />
                   ) : null}
+                  <MatchPathsCard eventKey={eventKey} matchKey={selected} />
                   {selectedCoverage ? (
                     <MatchDetail
                       reports={selectedReports}

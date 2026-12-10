@@ -39,6 +39,7 @@ import {
 import TeamQuickAccess from '@/dash/TeamQuickAccess';
 import TeamSectionNav, { type TeamSection } from '@/dash/TeamSectionNav';
 import { AutoScoutTeamCard } from '@/dash/AutoScoutCards';
+import { TeamPathsCard } from '@/dash/RobotPathCards';
 import { readPreference, writePreference } from '@/dash/analysisPreferences';
 import { FieldDiagram } from '@/components/FieldDiagram';
 import { MatchScorePanel } from '@/dash/MatchScorePanel';
@@ -1647,7 +1648,12 @@ export default function TeamView(props: TeamViewProps): JSX.Element {
     ) : null;
   // Beside the TBA card, not in its two-column row: the estimates table needs the full width.
   const autoScoutNode =
-    selected != null ? <AutoScoutTeamCard eventKey={eventKey} teamNumber={selected} /> : null;
+    selected != null ? (
+      <>
+        <AutoScoutTeamCard eventKey={eventKey} teamNumber={selected} />
+        <TeamPathsCard eventKey={eventKey} teamNumber={selected} />
+      </>
+    ) : null;
   // The MatchRow backing the last scouted match — feeds the alliances/score
   // panel beside the video. Null when the schedule isn't loaded for that key.
   const lastMatchRow = useMemo(
